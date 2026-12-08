@@ -7,3 +7,5 @@ pillow
 scikit-learn
 matplotlib
 pyyaml
+flask
+flask-cors
