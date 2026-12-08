@@ -1,4 +1,4 @@
-const API_ENDPOINT = null;
+const API_ENDPOINT = 'http://localhost:8000/predict';
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
