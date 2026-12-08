@@ -83,7 +83,7 @@ function injectSharedModals() {
         </div>
         <div class="about-body">
           <p>
-            <strong>SkinCheck</strong> is an educational dermatological screening interface designed to help users evaluate skin lesions across 7 clinical categories—from common benign spots like seborrheic keratosis and melanocytic nevi to high-risk lesions like melanoma and basal cell carcinoma.
+            <strong>SkinCheck</strong> is an educational dermatological screening interface designed to help users evaluate skin lesions across 7 clinical categories—from common benign skin spots like seborrheic keratosis and melanocytic nevi to high-risk lesions like melanoma and basal cell carcinoma.
           </p>
           <p>
             Each classification provides a confidence score, differential possibilities, and structured guidance covering <strong>Description</strong>, <strong>Causes</strong>, and <strong>First Steps</strong>.
