@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkinCheck — Your Results</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="results">
+  <div class="page-wrapper">
+    <main class="app-shell">
+      <!-- ==================== TOP NAVBAR ==================== -->
+      <header class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="SkinCheck Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          SkinCheck
+        </a>
+
+        <nav class="nav-pill" aria-label="Primary Navigation">
+          <a href="index.html#howItWorksSection" class="nav-link">How it works</a>
+          <button type="button" class="nav-link" data-open-modal="conditionsModal">Conditions</button>
+          <button type="button" class="nav-link" data-open-modal="aboutModal">About</button>
+        </nav>
+
+        <div class="nav-right"></div>
+      </header>
+
+      <!-- ==================== RESULTS CONTENT ==================== -->
+      <section class="view active" aria-label="Your Results">
+        <div class="sub-header">
+          <div class="sub-header-left">
+            <span class="sub-label" id="resultSubLabel">ANALYSIS RESULT</span>
+            <span class="example-badge" id="resultTypeBadge">AI ESTIMATE</span>
+          </div>
+          <div class="stepper" aria-label="Progress">
+            <span class="step-pill"><span class="step-num">01</span><span class="step-label">Upload photo</span></span>
+            <span class="step-pill"><span class="step-num">02</span><span class="step-label">AI analysis</span></span>
+            <span class="step-pill active"><span class="step-num">03</span><span class="step-label">Your results</span></span>
+          </div>
+        </div>
+
+        <div class="results-main-grid">
+          <!-- Left Column: Uploaded Image + Confidence Notice -->
+          <div class="results-left-col">
+            <div class="result-image-frame" id="resultImageFrame" title="Click to zoom">
+              <img src="" alt="Analyzed skin lesion" class="result-image" id="resultImage" />
+              <span class="result-filename-pill" id="resultFilenamePill">skin-photo.jpg</span>
+              <span class="result-zoom-hint" id="resultZoomHint">Click to zoom</span>
+            </div>
+
+            <!-- High Confidence Info Box -->
+            <div class="result-info-box" id="highConfidenceBox">
+              <span class="info-circle-icon" aria-hidden="true">i</span>
+              <p class="info-box-text">
+                This image was processed using the latest dermatological AI model. AI can miss conditions; always follow clinical advice.
+              </p>
+            </div>
+
+            <!-- Low Confidence Warning Box -->
+            <div class="result-warning-box hidden" id="lowConfidenceBox">
+              <div class="warning-icon-wrap" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+              </div>
+              <div class="warning-body">
+                <div class="warning-header">
+                  <span class="attention-badge">ATTENTION</span>
+                  <strong class="warning-title">Low confidence</strong>
+                </div>
+                <p class="warning-desc">
+                  The system is not confident about this result. Please see a doctor for a definitive assessment.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Diagnosis, Confidence, Other Conditions, Tabs -->
+          <div class="results-right-col">
+            <div class="result-title-row">
+              <h1 class="result-disease-title" id="resultDiseaseTitle">
+                Seborrheic <strong>keratosis</strong>
+              </h1>
+              <span class="badge-benign" id="resultRiskBadge">BENIGN</span>
+            </div>
+
+            <div class="confidence-block">
+              <div class="confidence-header">
+                <span class="section-micro-label">CONFIDENCE</span>
+                <span class="confidence-percent" id="resultConfidencePercent">87%</span>
+              </div>
+              <div class="confidence-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="87" id="confidenceTrack">
+                <div class="confidence-fill" id="confidenceFill" style="width: 87%;"></div>
+              </div>
+            </div>
+
+            <div class="other-conditions-block" id="otherConditionsBlock">
+              <div class="section-micro-label">OTHER POSSIBLE CONDITIONS</div>
+              <div class="other-conditions-list" id="otherConditionsList"></div>
+            </div>
+
+            <!-- Tabs: Description | Causes | First Steps -->
+            <div class="result-tabs-wrapper">
+              <div class="result-tabs" role="tablist" aria-label="Condition details">
+                <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="description">
+                  Description
+                </button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="causes">
+                  Causes
+                </button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="firstSteps">
+                  First Steps
+                </button>
+              </div>
+
+              <div class="tab-panel" id="tabPanelContent" role="tabpanel"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctor Recommendation Card -->
+        <div class="doctor-rec-card">
+          <h2 class="doctor-rec-title">Doctor Recommendation</h2>
+          <p class="doctor-rec-text" id="doctorRecText"></p>
+        </div>
+
+        <!-- Action Row -->
+        <div class="results-action-row">
+          <a href="upload.html" class="btn-outline-pill btn-check-another">
+            Check Another Photo
+          </a>
+          <button type="button" class="btn-primary-pill" id="printReportBtn">
+            Save / Print Report
+          </button>
+        </div>
+
+        <footer class="disclaimer-bar disclaimer-bar-tall">
+          <span class="disclaimer-text">
+            SkinCheck uses artificial intelligence to provide educational insights and promote early awareness.
+            Results are not a medical diagnosis. Please consult a board-certified dermatologist for a clinical diagnosis and treatment plan.
+          </span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="diseases.js"></script>
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

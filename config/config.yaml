@@ -1,0 +1,29 @@
+# SkinCheck Training & Inference Configuration
+project:
+  name: skincheck-7class
+  seed: 42
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  image_size: 224
+  num_classes: 7
+  classes:
+    - akiec
+    - bcc
+    - bkl
+    - df
+    - mel
+    - nv
+    - vasc
+
+training:
+  batch_size: 32
+  epochs: 25
+  learning_rate: 0.0003
+  optimizer: adamw
+
+outputs:
+  models_dir: outputs/models
+  logs_dir: outputs/logs
+  plots_dir: outputs/plots

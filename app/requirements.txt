@@ -1,0 +1,6 @@
+# Minimal dependencies for serving the app & model inference
+fastapi
+uvicorn
+python-multipart
+pillow
+numpy

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkinCheck — Analyzing Image</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="analyzing">
+  <div class="page-wrapper">
+    <main class="app-shell">
+      <!-- ==================== TOP NAVBAR ==================== -->
+      <header class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="SkinCheck Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          SkinCheck
+        </a>
+
+        <nav class="nav-pill" aria-label="Primary Navigation">
+          <a href="index.html#howItWorksSection" class="nav-link">How it works</a>
+          <button type="button" class="nav-link" data-open-modal="conditionsModal">Conditions</button>
+          <button type="button" class="nav-link" data-open-modal="aboutModal">About</button>
+        </nav>
+
+        <div class="nav-right"></div>
+      </header>
+
+      <!-- ==================== ANALYZING CONTENT ==================== -->
+      <section class="view active" aria-label="Analyzing Image">
+        <div class="sub-header">
+          <div class="sub-header-left">
+            <span class="sub-label">ANALYSIS</span>
+          </div>
+          <div class="stepper" aria-label="Progress">
+            <span class="step-pill"><span class="step-num">01</span><span class="step-label">Upload photo</span></span>
+            <span class="step-pill active"><span class="step-num">02</span><span class="step-label">AI analysis</span></span>
+            <span class="step-pill"><span class="step-num">03</span><span class="step-label">Your results</span></span>
+          </div>
+        </div>
+
+        <div class="analyzing-center-wrap">
+          <div class="analyzing-card">
+            <div class="spinner-orb" aria-hidden="true">
+              <div class="spinner-ring-outer"></div>
+              <div class="spinner-ring-inner"></div>
+            </div>
+
+            <h1 class="analyzing-title">
+              Analyzing<br />
+              <strong>image...</strong>
+            </h1>
+            <p class="analyzing-subtitle">
+              This usually takes under a minute. Please keep this page open.
+            </p>
+
+            <div class="analyzing-progress-track" aria-hidden="true">
+              <div class="analyzing-progress-fill" id="analyzingProgressFill"></div>
+            </div>
+
+            <div class="analyzing-pills">
+              <span class="analysis-step-pill" id="stepLighting">
+                <span class="pill-indicator">•</span> Checking lighting
+              </span>
+              <span class="analysis-step-pill" id="stepFocus">
+                <span class="pill-indicator">•</span> Checking focus
+              </span>
+              <span class="analysis-step-pill" id="stepPatterns">
+                <span class="pill-indicator">•</span> Comparing patterns
+              </span>
+            </div>
+          </div>
+
+          <div class="analyzing-file-pill">
+            <div class="analyzing-thumb-wrap">
+              <img src="" alt="Processing thumbnail" class="analyzing-thumb" id="analyzingThumb" />
+              <div class="scan-beam" aria-hidden="true"></div>
+            </div>
+            <div class="analyzing-file-info">
+              <div class="analyzing-file-name" id="analyzingFileName">skin-photo.jpg</div>
+              <div class="analyzing-file-status">Currently being processed by AI</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="disclaimer-bar">
+          <span class="disclaimer-icon" aria-hidden="true">i</span>
+          <span class="disclaimer-text">Results are not a medical diagnosis. Please consult a doctor.</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="diseases.js"></script>
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

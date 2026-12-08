@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkinCheck — Upload Photo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="upload">
+  <div class="page-wrapper">
+    <main class="app-shell">
+      <!-- ==================== TOP NAVBAR ==================== -->
+      <header class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="SkinCheck Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          SkinCheck
+        </a>
+
+        <nav class="nav-pill" aria-label="Primary Navigation">
+          <a href="index.html#howItWorksSection" class="nav-link">How it works</a>
+          <button type="button" class="nav-link" data-open-modal="conditionsModal">Conditions</button>
+          <button type="button" class="nav-link" data-open-modal="aboutModal">About</button>
+        </nav>
+
+        <div class="nav-right"></div>
+      </header>
+
+      <!-- ==================== UPLOAD CONTENT ==================== -->
+      <section class="view active" aria-label="Upload Photo">
+        <div class="sub-header">
+          <div class="sub-header-left">
+            <span class="sub-label">UPLOAD</span>
+          </div>
+          <div class="stepper" aria-label="Progress">
+            <span class="step-pill active"><span class="step-num">01</span><span class="step-label">Upload photo</span></span>
+            <span class="step-pill"><span class="step-num">02</span><span class="step-label">AI analysis</span></span>
+            <span class="step-pill"><span class="step-num">03</span><span class="step-label">Your results</span></span>
+          </div>
+        </div>
+
+        <div class="upload-heading-block">
+          <h1 class="page-heading">Let's take a <strong>closer look</strong></h1>
+          <p class="page-subheading">Add a clear photo of one skin lesion to begin your check.</p>
+        </div>
+
+        <div class="upload-grid">
+          <!-- Left Column: Dropzone & Controls -->
+          <div class="upload-main-card">
+            <div class="dropzone" id="dropzone">
+              <input
+                type="file"
+                id="fileInput"
+                accept="image/jpeg,image/png,image/heic,image/webp"
+                hidden
+              />
+              <input
+                type="file"
+                id="cameraFallbackInput"
+                accept="image/*"
+                capture="environment"
+                hidden
+              />
+
+              <div class="dropzone-empty" id="dropzoneEmpty">
+                <div class="dropzone-icon-circle" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="19" x2="12" y2="5" />
+                    <polyline points="5 12 12 5 19 12" />
+                  </svg>
+                </div>
+                <div class="dropzone-title">Drag and drop your photo here</div>
+                <div class="dropzone-subtitle">JPG, PNG or HEIC · Up to 10 MB</div>
+
+                <div class="dropzone-actions">
+                  <button type="button" class="btn-outline-pill" id="takePhotoBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                      <circle cx="12" cy="13" r="4" />
+                    </svg>
+                    Take Photo
+                  </button>
+                  <button type="button" class="btn-primary-pill" id="chooseGalleryBtn">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                      <circle cx="8.5" cy="8.5" r="1.5" />
+                      <polyline points="21 15 16 10 5 21" />
+                    </svg>
+                    Choose from Gallery
+                  </button>
+                </div>
+              </div>
+
+              <!-- Selected Image Stage (replaces empty dropzone when a photo is chosen) -->
+              <div class="dropzone-preview hidden" id="dropzonePreview">
+                <div class="preview-stage">
+                  <img src="" alt="Selected skin lesion preview" class="preview-stage-img" id="selectedThumb" />
+                  <div class="preview-reticle" aria-hidden="true"></div>
+                </div>
+                <div class="preview-stage-meta">
+                  <div>
+                    <div class="selected-file-name" id="selectedFileName">skin-photo.jpg</div>
+                    <div class="selected-file-size" id="selectedFileSize">Photo selected · 2.4 MB</div>
+                  </div>
+                  <div class="preview-stage-actions">
+                    <button type="button" class="btn-mini" id="changePhotoBtn">Change</button>
+                    <button type="button" class="btn-remove-link" id="removeFileBtn">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Sample Strip -->
+            <div class="quick-samples-bar">
+              <span class="quick-samples-label">No photo handy? Try a sample:</span>
+              <div class="quick-samples-btns">
+                <button type="button" class="btn-quick-sample" data-sample-path="Assets/seborrheic keratosis.webp" data-sample-file="seborrheic keratosis.webp">
+                  <img src="Assets/seborrheic keratosis.webp" alt="" class="sample-chip-thumb" />
+                  Seborrheic keratosis
+                </button>
+                <button type="button" class="btn-quick-sample" data-sample-path="Assets/melanoma.jpg" data-sample-file="melanoma.jpg">
+                  <img src="Assets/melanoma.jpg" alt="" class="sample-chip-thumb" />
+                  Melanoma check
+                </button>
+              </div>
+            </div>
+
+            <!-- Quality Check Pills (Interactive Self-Check) -->
+            <div class="quality-pills-row">
+              <button type="button" class="quality-pill" data-quality-pill>Good lighting</button>
+              <button type="button" class="quality-pill" data-quality-pill>In focus</button>
+              <button type="button" class="quality-pill" data-quality-pill>Lesion centered</button>
+            </div>
+
+            <!-- Consent Checkbox -->
+            <label class="consent-row" for="consentCheckbox">
+              <input type="checkbox" id="consentCheckbox" class="consent-checkbox" />
+              <span class="consent-text">
+                I consent to AI analysis of this photo and understand that results are not a medical diagnosis.
+              </span>
+            </label>
+
+            <!-- Analyze Now Button -->
+            <button type="button" class="btn-analyze" id="analyzeNowBtn" disabled>
+              Analyze Now
+            </button>
+            <div class="analyze-helper-text" id="analyzeHelperText">
+              Upload a photo and check the consent box to enable analysis.
+            </div>
+          </div>
+
+          <!-- Right Column: Tips & Disclaimer -->
+          <aside class="upload-sidebar">
+            <div class="tips-card">
+              <div class="tips-eyebrow">PHOTO GUIDE</div>
+              <h2 class="tips-title">A better photo.<br /><span class="tips-italic">A better check.</span></h2>
+
+              <div class="tips-timeline">
+                <div class="tip-item" data-tip-index="0">
+                  <span class="tip-number">01</span>
+                  <div class="tip-body">
+                    <div class="tip-heading">Good lighting</div>
+                    <div class="tip-desc">Use natural light. Avoid shadows and glare.</div>
+                  </div>
+                </div>
+
+                <div class="tip-item" data-tip-index="1">
+                  <span class="tip-number">02</span>
+                  <div class="tip-body">
+                    <div class="tip-heading">In focus</div>
+                    <div class="tip-desc">Hold your camera steady so details are sharp.</div>
+                  </div>
+                </div>
+
+                <div class="tip-item" data-tip-index="2">
+                  <span class="tip-number">03</span>
+                  <div class="tip-body">
+                    <div class="tip-heading">Lesion centered</div>
+                    <div class="tip-desc">Keep the whole spot visible, with some skin around it.</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="tips-inner-note">
+                <div class="tips-inner-header">
+                  <span class="tips-shield-icon" aria-hidden="true">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                  </span>
+                  <div class="tips-inner-title">One spot at a time</div>
+                </div>
+                <div class="tips-inner-desc">Don't upload intimate photos or images that identify you.</div>
+              </div>
+            </div>
+
+            <div class="sidebar-disclaimer-card">
+              <span class="disclaimer-icon" aria-hidden="true">i</span>
+              <span class="disclaimer-text">Results are not a medical diagnosis. Please consult a doctor.</span>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL: CAMERA CAPTURE ==================== -->
+  <div class="modal-backdrop hidden" id="cameraModal" role="dialog" aria-modal="true" aria-labelledby="cameraModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="sub-label">CAMERA</span>
+          <h2 class="modal-title" id="cameraModalTitle">Take a Lesion Photo</h2>
+        </div>
+        <button type="button" class="modal-close-btn" id="closeCameraBtn" aria-label="Close">&times;</button>
+      </div>
+      <div class="camera-body">
+        <div class="camera-preview-wrap">
+          <video id="cameraVideo" autoplay playsinline muted></video>
+          <canvas id="cameraCanvas" hidden></canvas>
+        </div>
+        <p class="camera-hint">Center the skin lesion in natural lighting and hold steady.</p>
+        <div class="camera-actions">
+          <button type="button" class="btn-outline-pill" id="cancelCameraBtn">Cancel</button>
+          <button type="button" class="btn-primary-pill" id="capturePhotoBtn">Capture Photo</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="diseases.js"></script>
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

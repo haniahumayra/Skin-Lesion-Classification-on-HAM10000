@@ -1,0 +1,9 @@
+# Project-wide dependencies (training & evaluation)
+torch
+torchvision
+numpy
+pandas
+pillow
+scikit-learn
+matplotlib
+pyyaml

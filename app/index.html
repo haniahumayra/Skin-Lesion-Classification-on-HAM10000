@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SkinCheck — Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <div class="page-wrapper">
+    <main class="app-shell">
+      <!-- ==================== TOP NAVBAR ==================== -->
+      <header class="navbar">
+        <a href="index.html" class="brand-logo" aria-label="SkinCheck Home">
+          <span class="brand-dot" aria-hidden="true"></span>
+          SkinCheck
+        </a>
+
+        <nav class="nav-pill" aria-label="Primary Navigation">
+          <a href="#howItWorksSection" class="nav-link">How it works</a>
+          <button type="button" class="nav-link" data-open-modal="conditionsModal">Conditions</button>
+          <button type="button" class="nav-link" data-open-modal="aboutModal">About</button>
+        </nav>
+
+        <div class="nav-right">
+          <a href="upload.html" class="btn-primary-pill nav-start-btn">Start Check</a>
+        </div>
+      </header>
+
+      <!-- ==================== HOME CONTENT ==================== -->
+      <section class="view active" aria-label="Home">
+        <div class="hero-card">
+          <div class="hero-bg-image" aria-hidden="true"></div>
+          <div class="hero-overlay" aria-hidden="true"></div>
+
+          <div class="hero-content">
+            <div class="hero-left">
+              <div class="hero-eyebrow-pill">
+                <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+                7-Class Dermatological AI
+              </div>
+              <h1 class="hero-title">
+                Spot skin<br />
+                changes <span class="hero-italic">earlier.</span>
+              </h1>
+              <p class="hero-subtitle">
+                Upload a photo of your skin lesion and get an instant AI-based estimate of the possible condition,
+                along with a confidence score, a short explanation, and general guidance on what to do next.
+              </p>
+              <div class="hero-cta-row">
+                <a href="upload.html" class="btn-primary-pill btn-upload-hero">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  Upload Photo
+                </a>
+                <span class="hero-cta-note">Private and takes under a minute.</span>
+              </div>
+            </div>
+
+            <div class="hero-right">
+              <a href="results.html?sample=bkl&conf=87" class="sample-floating-card" id="heroSampleCard" title="Click to preview sample result">
+                <div class="sample-card-top">
+                  <span class="sample-label">SAMPLE RESULT</span>
+                  <span class="example-badge">EXAMPLE</span>
+                </div>
+                <div class="sample-condition-name" id="heroSampleName">Seborrheic keratosis</div>
+                <div class="sample-mini-bar" aria-hidden="true">
+                  <div class="sample-mini-fill" id="heroSampleBar" style="width: 87%;"></div>
+                </div>
+                <div class="sample-card-bottom">
+                  <span class="sample-confidence" id="heroSampleConf">87% confidence</span>
+                  <span class="badge-benign" id="heroSampleBadge">BENIGN</span>
+                </div>
+                <div class="sample-card-footer">
+                  <span>Inspect report →</span>
+                  <span class="sample-dots" aria-label="Switch sample">
+                    <span class="sample-dot active" data-sample-idx="0"></span>
+                    <span class="sample-dot" data-sample-idx="1"></span>
+                    <span class="sample-dot" data-sample-idx="2"></span>
+                  </span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <section class="how-it-works-section" id="howItWorksSection">
+          <div class="section-eyebrow">HOW IT WORKS</div>
+          <div class="steps-oval-grid">
+            <div class="step-oval-card oval-cream">
+              <div class="oval-number">01</div>
+              <h3 class="oval-title">Upload a photo</h3>
+              <p class="oval-desc">
+                Simply take a clear photo of your skin change using your smartphone.
+              </p>
+              <span class="oval-cta">Start upload →</span>
+            </div>
+
+            <div class="step-oval-card oval-blush">
+              <div class="oval-number">02</div>
+              <h3 class="oval-title">AI analyzes it</h3>
+              <p class="oval-desc">
+                Our advanced models compare your image with thousands of clinical cases.
+              </p>
+              <span class="oval-cta">See how →</span>
+            </div>
+
+            <div class="step-oval-card oval-warm">
+              <div class="oval-number">03</div>
+              <h3 class="oval-title">Get results and advice</h3>
+              <p class="oval-desc">
+                Receive a detailed report and guidance on the appropriate next steps.
+              </p>
+              <span class="oval-cta">View sample →</span>
+            </div>
+          </div>
+        </section>
+
+        <footer class="disclaimer-bar">
+          <span class="disclaimer-icon" aria-hidden="true">i</span>
+          <span class="disclaimer-text">Results are not a medical diagnosis. Please consult a doctor.</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <script src="diseases.js"></script>
+  <script src="shared.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
