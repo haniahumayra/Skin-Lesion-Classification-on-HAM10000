@@ -1,0 +1,4 @@
+Kondisi,n run,Akurasi,Precision (weighted),Recall (weighted),F1 (weighted),Precision (macro),Recall (macro),F1 (macro)
+Teacher,3,82.58 ± 0.95,81.92 ± 1.00,82.58 ± 0.95,82.12 ± 0.94,69.48 ± 2.73,62.15 ± 1.40,65.09 ± 1.27
+Student tanpa KD,3,82.30 ± 0.87,80.61 ± 0.65,82.30 ± 0.87,81.31 ± 0.74,55.98 ± 2.44,52.95 ± 0.14,54.08 ± 1.15
+Student dengan KD,3,83.16 ± 0.44,81.88 ± 0.15,83.16 ± 0.44,82.23 ± 0.32,68.97 ± 7.47,60.10 ± 1.07,63.46 ± 3.74

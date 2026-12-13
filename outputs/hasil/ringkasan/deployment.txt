@@ -1,0 +1,31 @@
+Pengukuran deployment, diukur di laptop (bukan di HP)
+
+Perangkat dan pengaturan:
+  tanggal: 2026-12-07 08:51
+  sistem: Windows 11
+  cpu: AMD64 Family 25 Model 116 Stepping 1, AuthenticAMD
+  jumlah_cpu_logis: 16
+  thread_torch_cpu: 8
+  gpu: NVIDIA GeForce RTX 4060 Laptop GPU
+  torch: 2.14.1+cu126
+  input: 1 x 3 x 224 x 224, batch 1, FP32
+  jumlah_percobaan: 100
+
+Model                        Teacher      Student
+Parameter                142,286,097    2,553,607
+Ukuran (MB)                    543.6         10.0
+Ukuran (KB)                  556,599       10,214
+Memori GPU puncak (MB)           598           29
+Waktu GPU (ms)          15.84 ± 0.76  4.41 ± 0.36
+Waktu CPU (ms)          208.0 ± 12.0   10.8 ± 1.2
+ONNX (MB)                          -            -
+Waktu ONNX CPU (ms)                -            -
+
+Rasio teacher dibanding student (berapa kali lebih besar atau lebih lambat):
+  parameter: 55.7 kali
+  ukuran: 54.5 kali
+  waktu GPU: 3.6 kali
+  waktu CPU: 19.3 kali
+
+Catatan: student dengan KD dan tanpa KD berarsitektur sama, sehingga ukuran dan kecepatannya identik.
+Waktu inferensi adalah rata-rata ± std dari seluruh percobaan, setelah pemanasan.

@@ -1,0 +1,23 @@
+{
+  "name": "student_tanpa_kd",
+  "arch": "mobilenet",
+  "seed": 3,
+  "epochs": 100,
+  "l2": 0.5,
+  "sched_factor": 0.3,
+  "sched_patience": 15,
+  "lr": 0.001,
+  "momentum": 0.95,
+  "micro_batch": 16,
+  "accum_steps": 2,
+  "amp": true,
+  "pretrained": true,
+  "kd": false,
+  "kd_lambda": 0.6,
+  "kd_temperature": 4.0,
+  "kd_use_t2": true,
+  "teacher_path": "",
+  "small": false,
+  "select_by": "accuracy",
+  "stop_patience": 25
+}
