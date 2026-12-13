@@ -29,3 +29,5 @@ outputs/plots/*
 .env
 .DS_Store
 Thumbs.db
+
+outputs/hasil/teacher_seed*/*.pt

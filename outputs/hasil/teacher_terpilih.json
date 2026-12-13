@@ -1,0 +1,19 @@
+{
+  "seed": 1,
+  "val_acc": 0.8644304682040531,
+  "kandidat": [
+    {
+      "seed": 1,
+      "val_acc": 0.8644304682040531
+    },
+    {
+      "seed": 2,
+      "val_acc": 0.8511530398322851
+    },
+    {
+      "seed": 3,
+      "val_acc": 0.8546470999301188
+    }
+  ],
+  "aturan": "teacher dengan akurasi val terbaik tertinggi di antara seluruh seed"
+}

@@ -1,0 +1,15 @@
+Metrik,Tanpa KD,Dengan KD,Selisih (poin persen)
+Akurasi,82.30,83.16,+0.86
+Precision (weighted),80.61,81.88,+1.27
+Recall (weighted),82.30,83.16,+0.86
+F1 (weighted),81.31,82.23,+0.92
+Precision (macro),55.98,68.97,+12.99
+Recall (macro),52.95,60.10,+7.15
+F1 (macro),54.08,63.46,+9.38
+Recall akiec,29.71,35.51,+5.80
+Recall bcc,62.61,60.81,-1.80
+Recall bkl,68.79,68.79,+0.00
+Recall df,0.00,31.37,+31.37
+Recall mel,56.39,51.78,-4.61
+Recall nv,94.82,95.79,+0.97
+Recall vasc,58.33,76.67,+18.33

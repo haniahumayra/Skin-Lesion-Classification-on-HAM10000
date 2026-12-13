@@ -1,0 +1,31 @@
+Hasil test, dalam persen, mean ± std (std sampel, ddof = 1)
+
+          Kondisi  n run      Akurasi Precision (weighted) Recall (weighted) F1 (weighted) Precision (macro) Recall (macro)   F1 (macro)
+          Teacher      3 82.58 ± 0.95         81.92 ± 1.00      82.58 ± 0.95  82.12 ± 0.94      69.48 ± 2.73   62.15 ± 1.40 65.09 ± 1.27
+ Student tanpa KD      3 82.30 ± 0.87         80.61 ± 0.65      82.30 ± 0.87  81.31 ± 0.74      55.98 ± 2.44   52.95 ± 0.14 54.08 ± 1.15
+Student dengan KD      3 83.16 ± 0.44         81.88 ± 0.15      83.16 ± 0.44  82.23 ± 0.32      68.97 ± 7.47   60.10 ± 1.07 63.46 ± 3.74
+
+Recall per kelas
+
+          Kondisi  n run Recall akiec   Recall bcc   Recall bkl     Recall df   Recall mel    Recall nv  Recall vasc
+          Teacher      3 36.96 ± 7.53 64.41 ± 4.13 65.61 ± 3.18  43.14 ± 6.79 57.65 ± 2.62 93.98 ± 0.63 73.33 ± 5.77
+ Student tanpa KD      3 29.71 ± 4.53 62.61 ± 6.93 68.79 ± 4.46   0.00 ± 0.00 56.39 ± 1.92 94.82 ± 0.84 58.33 ± 7.64
+Student dengan KD      3 35.51 ± 5.47 60.81 ± 7.15 68.79 ± 2.30 31.37 ± 27.17 51.78 ± 2.21 95.79 ± 0.24 76.67 ± 7.64
+
+Student dengan KD dibanding tanpa KD (rata-rata)
+
+              Metrik Tanpa KD Dengan KD Selisih (poin persen)
+             Akurasi    82.30     83.16                 +0.86
+Precision (weighted)    80.61     81.88                 +1.27
+   Recall (weighted)    82.30     83.16                 +0.86
+       F1 (weighted)    81.31     82.23                 +0.92
+   Precision (macro)    55.98     68.97                +12.99
+      Recall (macro)    52.95     60.10                 +7.15
+          F1 (macro)    54.08     63.46                 +9.38
+        Recall akiec    29.71     35.51                 +5.80
+          Recall bcc    62.61     60.81                 -1.80
+          Recall bkl    68.79     68.79                 +0.00
+           Recall df     0.00     31.37                +31.37
+          Recall mel    56.39     51.78                 -4.61
+           Recall nv    94.82     95.79                 +0.97
+         Recall vasc    58.33     76.67                +18.33
