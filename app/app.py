@@ -25,7 +25,7 @@ def predict():
 
     top = torch.topk(probs, 3)
     predictions = [
-        {"id": CLASSES[i], "confidence": round(p.item() * 100)}
+        {"id": CLASSES[i], "confidence": round(p.item() * 100, 1)}
         for p, i in zip(top.values, top.indices)
     ]
     return jsonify({"predictions": predictions})
